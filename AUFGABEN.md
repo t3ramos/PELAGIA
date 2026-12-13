@@ -1,8 +1,8 @@
 # PELAGIA · Arbeitsstand
 
-## In Arbeit
+## Stand vom 13. Dezember 2026
 
-- [ ] Die geprüfte Fassung ins private GitHub-Repository übertragen und den Dateibaum mit dem lokalen Stand vergleichen.
+Die drei Akte mit 36 Tauchgängen sind fertig. [Spiel](PELAGIA.html), [Trailer](PELAGIA.mp4), [Feldbuch](Bewegungsoekologie.pdf) und [Paket](PELAGIA-Paket.zip) liegen im privaten Repository. Die [Testanleitung](pelagia/README.md#build-und-tests) beschreibt, wie sich die Prüfungen wiederholen lassen.
 
 ## Geplant für den nächsten Praxistest
 
@@ -57,3 +57,5 @@ Die beiden Praxistests sind Vorschläge für die nächste Runde. Die automatisie
 - [x] Alle zwölf PDF-Seiten, 31 interne Verweise, 13 Quellenlinks und die Zielzeiten geprüft.
 - [x] Paket entpackt, Quellen geprüft und Spiel sowie ZIP bytegenau aus der entpackten Kopie reproduziert.
 - [x] Alle 1.560 Einzelbilder des fertigen Trailers dekodiert und Tonspur sowie Bildformat geprüft.
+- [x] Die einzelne HTML-Datei in Firefox und WebKit direkt vom Dateisystem geöffnet. Alle 36 Ergebnisfenster und gespeicherten Zeiten bei gesperrten Webanfragen geprüft. Den Test mit `--file` wiederholbar gemacht.
+- [x] Spiel, Medien und Paket auf `main` im privaten Repository `t3ramos/PELAGIA` hochgeladen und alle 73 Dateien anhand ihrer Git-Prüfsummen verglichen.

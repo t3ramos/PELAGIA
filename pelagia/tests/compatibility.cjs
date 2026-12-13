@@ -3,7 +3,34 @@ const { firefox, webkit } = require('playwright');
 const { game, capture } = require('./support.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const body = fs.readFileSync(game);
+const { pathToFileURL } = require('node:url');
+const direct = process.argv.includes('--file');
+const engines = process.argv.slice(2).filter((arg) => arg !== '--file');
+if (engines.some((engine) => !['firefox', 'webkit'].includes(engine))) {
+  throw Error('Usage: node tests/compatibility.cjs [--file] [firefox] [webkit]');
+}
+const url = direct ? pathToFileURL(game).href : 'http://localhost/PELAGIA.html';
+const body = direct ? null : fs.readFileSync(game);
+
+async function openGame(page, errors) {
+  page.setDefaultTimeout(7500);
+  page.on('pageerror', (err) => {
+    errors.push(err.message);
+    console.error(err.message);
+  });
+  // WebKit's offline flag also blocks file: navigations. Reject all HTTP(S) requests
+  // at the page instead. In the origin-based test only the HTML is served in memory.
+  await page.route(/^https?:/, (route) => {
+    const request = route.request().url();
+    if (!direct && request === url) {
+      return route.fulfill({ contentType: 'text/html; charset=UTF-8', body });
+    }
+    if (direct || request !== 'http://localhost/favicon.ico') errors.push(request);
+    return route.abort();
+  });
+  await page.goto(url);
+  assert.equal(page.url(), url);
+}
 
 async function check(type) {
   const browser = await type.launch();
@@ -14,19 +41,8 @@ async function check(type) {
     });
     const p = await c.newPage(),
       errors = [];
-    p.setDefaultTimeout(7500);
-    p.on('pageerror', (err) => {
-      errors.push(err.message);
-      console.error(err.message);
-    });
-    const url = 'http://localhost/PELAGIA.html';
-    await p.route('**/*', (r) => {
-      if (r.request().url() === url) return r.fulfill({ contentType: 'text/html; charset=UTF-8', body });
-      if (!r.request().url().endsWith('/favicon.ico')) errors.push(r.request().url());
-      return r.abort();
-    });
     const click = (id) => p.click('#' + id);
-    await p.goto(url);
+    await openGame(p, errors);
     assert.equal(await p.evaluate(() => options.calm), true);
     assert.ok(
       await p.evaluate(() => {
@@ -114,14 +130,7 @@ async function check(type) {
         viewport: { width: 375, height: 720 },
         deviceScaleFactor: 2,
       });
-      phone.setDefaultTimeout(7500);
-      phone.on('pageerror', (err) => errors.push(err.message));
-      await phone.route('**/*', (r) =>
-        r.request().url() === url
-          ? r.fulfill({ contentType: 'text/html; charset=UTF-8', body })
-          : r.abort()
-      );
-      await phone.goto(url);
+      await openGame(phone, errors);
       await phone.tap('#settings');
       await phone.tap('#opt-points');
       await phone.tap('#prefsDone');
@@ -150,6 +159,7 @@ async function check(type) {
     console.log(
       type.name(),
       browser.version(),
+      direct ? '(file)' : '(origin)',
       'OK: mouse, portrait points, 36 results, archive, collection, Urmeer and reload'
     );
   } finally {
@@ -158,6 +168,6 @@ async function check(type) {
 }
 (async () => {
   for (const type of [firefox, webkit]) {
-    if (process.argv.length === 2 || process.argv.slice(2).includes(type.name())) await check(type);
+    if (!engines.length || engines.includes(type.name())) await check(type);
   }
 })();

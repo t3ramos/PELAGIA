@@ -103,7 +103,10 @@ Für einen zusätzlichen Test mit Firefox und WebKit kannst du die entsprechende
 ```sh
 npx playwright install firefox webkit
 npm run test:engines
+npm run test:engines -- --file
 ```
+
+Der erste Durchgang liefert die HTML-Datei im Speicher unter einer lokalen Adresse aus. Der zweite öffnet sie direkt vom Dateisystem wie nach einem Download. Im Dateitest blockiert der Testbrowser alle HTTP- und HTTPS-Anfragen. Mit `node tests/compatibility.cjs --file webkit` kannst du eine einzelne Engine prüfen. Für Firefox verwende `firefox` am Ende des Befehls.
 
 ### Wo ändere ich was?
 

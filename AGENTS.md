@@ -16,7 +16,7 @@ Dieses Repository enthält das vollständige, offline spielbare Spiel, seine Que
 Führe die Befehle im Verzeichnis `pelagia/` aus.
 
 1. `python3 build.py` erzeugt das Spiel. `python3 build.py --check` prüft es gegen die Quellen. `node test.cjs` testet die reine Spiellogik und Inhalte.
-2. Prüfe bei Änderungen am Spiel mit `node test.cjs --browser` Maus, Touch, beide Ausrichtungen, Zeitmessung und Spielstände. Der ergänzende Test `node tests/compatibility.cjs` braucht die Playwright-Browser Firefox und WebKit. Verwende frische Testprofile.
+2. Prüfe bei Änderungen am Spiel mit `node test.cjs --browser` Maus, Touch, beide Ausrichtungen, Zeitmessung und Spielstände. Der ergänzende Test `node tests/compatibility.cjs` braucht die Playwright-Browser Firefox und WebKit. Prüfe auch das direkte Öffnen der heruntergeladenen Datei mit `node tests/compatibility.cjs --file`. Verwende frische Testprofile.
 3. Gleiche bei Änderungen an Umfang, Regeln oder Darstellung den Trailer, das Feldbuch, die Bildschirmfotos und beide READMEs ab. Die Befehlsfolge für die Medien steht in der Build-Anleitung. Kontrolliere gerenderte Seiten und Filmframes auch visuell.
 4. Bei neuen Quelldateien prüfe die Modulliste in `build.py` und die Paketliste in `release.py`. Halte das ZIP nach Änderungen an den enthaltenen Dateien aktuell. `python3 release.py --check` vergleicht jeden Eintrag mit dem Projekt. `python3 verify-media.py` prüft Medienformat, PDF und Verweise.
 5. Prüfe vor dem Commit `git diff --check` sowie die Liste der geänderten Dateien. Persönliche Spielstände, lokale Abhängigkeiten, Produktionsframes und Zugangsdaten bleiben außerhalb des Repositorys.
