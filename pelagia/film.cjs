@@ -1,73 +1,51 @@
-const {chromium}=require('playwright'),fs=require('fs');
-(async()=>{
-let b=await chromium.launch({executablePath:'/usr/bin/chromium'});
-try{
-const p=await b.newPage({viewport:{width:1280,height:720}});
-p.on('pageerror',console.log);
-await p.evaluate(()=>{window.requestAnimationFrame=()=>0});
-await p.setContent(fs.readFileSync('../PELAGIA.html','utf8'));
-await p.evaluate(async()=>{
- window.bg=new Image();bg.src=getComputedStyle(document.body).backgroundImage.slice(5,-2);await bg.decode();
- window.ctx=document.createElement('canvas').getContext('2d');ctx.canvas.width=1280;ctx.canvas.height=720;
- window.cues=[];window.u=0;window.labStarted=false;
- muted=true;
- window.renderMovie=(t)=>{
-  let c=ctx;c.save();c.drawImage(bg,0,0,1280,720);
-  const title=(word,x,y,size,center=true,small=false)=>{
-   c.font=(small?'500 ':'')+size+'px '+(small?'system-ui':'Georgia, serif');c.letterSpacing=small?'4px':'1px';
-   c.fillStyle=small?'#ffbf95':'#fff7e9';c.textAlign=center?'center':'left';c.shadowColor='#010b21';c.shadowBlur=15;
-   c.fillText(word,x,y);c.shadowBlur=0
-  };
-  if(t<4||t>=27){
-   let end=t>=27;
-   let a=end?t-27:t;
-   let r=171+6*a;
-   sea(c,1280,720,t);c.save();c.globalCompositeOperation='destination-over';c.drawImage(bg,0,0,1280,720);c.restore();c.fillStyle='rgba(0,9,24,.25)';c.fillRect(0,0,1280,720);
-   medusa(c,1165,112,38,.51,t,1);medusa(c,830,435,23,.4,t,1);medusa(c,990-8*a,218+22*sin(a*.8),r,.55+.09*cos(t),t,0,true,1.2);
-   c.globalAlpha=min(1,a*1.6);title(end?'BEWEGUNGSÖKOLOGIE':'EIN OZEAN LERNT',107,256,17,false,true);
-   c.letterSpacing='8px';title('P E L A G I A',100,365,86,false);
-   title(end?'Was wird aus deinem Strich?':'Am Anfang war eine Bewegung.',108,431,31,false);
-  }else{
-   let lab=t>=16,second=t>=10;
-   let a=t-(lab?16:second?10:4);
-   c.fillStyle='rgba(0,9,24,.46)';c.fillRect(0,0,1280,720);
-   if(!lab){
-    let idx=second?4:8;
-    if(level!==dives[idx])enter(idx);
-    let len=lengthOf(level.hint);
-    let duration=second?.86:1.55;
-    path=cut(level.hint,min(1,a/duration)*len);mode=a<duration?'draw':'run';remaining=1;
-    result=simulate(level,path);elapsed=(a-duration)*(second?2.65:1.9);
-    for(let v of result.runs)if(v&&elapsed>=v.time&&elapsed-v.time<(second?2.65:1.9)/24)cues.push([t,v.gen]);
-    paint(t);c.drawImage(canvas,0,22,1280,675)
-   }else{
-    if(!labStarted){
-     startLab();world=newSea(54,effect);
-     window.labStarted=true;freeze=true;
+// Render deterministic gameplay and title sequences with the actual offline build.
+// Use --stills for a quick storyboard before rendering the complete trailer.
+const { launch } = require('./tests/support.cjs');
+const fs = require('node:fs'),
+  path = require('node:path');
+const stills = process.argv.includes('--stills');
+const output = path.resolve(process.env.PELAGIA_MEDIA || '.render', stills ? 'preview' : '');
+fs.mkdirSync(path.join(output, 'frames'), { recursive: true });
+(async () => {
+  const browser = await launch();
+  let errors = [];
+  try {
+    const p = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+    p.on('pageerror', (e) => {
+      errors.push(e.message);
+      console.error(e);
+    });
+    await p.evaluate(() => {
+      window.requestAnimationFrame = () => 0;
+    });
+    await p.setContent(fs.readFileSync(path.resolve(__dirname, '../PELAGIA.html'), 'utf8'));
+    await p.addScriptTag({ path: path.resolve(__dirname, 'media/camera.js') });
+    const movie = await p.evaluate(() => feature.setup());
+    console.log(movie);
+    async function render(t, file, kind = 'movie') {
+      const data = await p.evaluate(([time, pass]) => feature.frame(time, pass), [t, kind]);
+      fs.writeFileSync(path.join(output, file), Buffer.from(data, 'base64'));
+      if (errors.length) throw Error(errors.join('\n'));
     }
-    const strokes=[[[132,345],[290,230],[480,350]],[[325,195],[238,460]],[[760,130],[860,220],[750,300],[560,280]],[[545,441],[860,340]],[[100,250],[380,325]],[[940,110],[750,210],[650,460]]];
-    let seconds=a<3?a:a*6-15;
-    while(u<=seconds*60){
-     if([0,72,172,600,1350,2150].includes(u))seedLife(world,strokes[[0,72,172,600,1350,2150].indexOf(u)]);
-     evolve(world);u++
+    await render(2.6, 'poster.jpg', 'poster');
+    await render(2.4, 'cover.jpg', 'cover');
+    if (stills) {
+      for (let t of [
+        1, 3.35, 4.7, 6.8, 9.3, 12.8, 14.95, 17.4, 21.5, 23.3, 26.75, 28.7, 30.9, 32.45, 35, 38, 41.2,
+        45.6, 49.5,
+      ]) {
+        await render(t, 'shot-' + t + '.jpg');
+      }
+    } else {
+      for (let i = 0; i < movie.duration * movie.fps; i++) {
+        await render(i / movie.fps, 'frames/' + String(i).padStart(5, '0') + '.jpg');
+        if (i % (movie.fps * 2) === 0) console.log('Frame ' + i + ' / ' + movie.duration * movie.fps);
+      }
     }
-    paintLab(t,0);c.drawImage(canvas,0,22,1280,675);
-    if(Math.round(t*24)%9===0)cues.push([t,world.record.gen%9])
-   }
-   let grad=c.createLinearGradient(0,540,0,720);grad.addColorStop(0,'rgba(1,9,21,0)');grad.addColorStop(1,'#010915');c.fillStyle=grad;c.fillRect(0,540,1280,180);
-   title(lab?(a>6?'GENERATION '+world.record.gen+'   /   '+world.mixes+' KREUZUNGEN':'03   /   URMEER'+(a>=3?'   ·   ZEITRAFFER':'')):second?'02   /   DREHUNG':'01   /   VERERBUNG',640,620,15,true,true);
-   title(lab?(a>6?'Jede Generation verändert die Bewegung.':'Zwei Gesten begegnen sich. Ihre Kinder erben beide.'):(second?'Eine kleine Drehung. Eine ganze Spirale.':'Jede Berührung gibt deinen Strich weiter.'),640,675,36)
+    const metrics = await p.evaluate(() => feature.metrics());
+    console.log(metrics.stats);
+    fs.writeFileSync(path.join(output, 'music.json'), JSON.stringify({ ...movie, ...metrics }));
+  } finally {
+    await browser.close();
   }
-  let cuts=[0,4,10,16,27,31],alpha=min(1,Math.min(...cuts.map(x=>abs(x-t)))*4.5);
-  c.fillStyle='rgba(1,9,21,'+(1-alpha)+')';c.fillRect(0,0,1280,720);c.restore();
-  return c.canvas.toDataURL('image/jpeg',.92).split(',')[1]
- }
-});
-for(let i=0;i<31*24;i++){
- let data=await p.evaluate(t=>renderMovie(t),i/24);
- fs.writeFileSync('/tmp/film/'+String(i).padStart(4,'0')+'.jpg',Buffer.from(data,'base64'));
- if(i%120===0)console.log(i)
-}
-fs.writeFileSync('/tmp/film/cues.json',JSON.stringify(await p.evaluate(()=>cues)));
-}finally{await b.close()}
-})()
+})();

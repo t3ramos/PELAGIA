@@ -1,0 +1,24 @@
+{
+  "name": "pelagia",
+  "description": "PELAGIA · Ein Ozean lernt",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "node test.cjs",
+    "test:browser": "node test.cjs --browser",
+    "test:engines": "node tests/compatibility.cjs",
+    "test:performance": "node tests/performance.cjs",
+    "format": "prettier --write \"*.js\" \"*.cjs\" \"tests/*.cjs\" \"media/*.js\" \"media/*.cjs\" style.css page.html",
+    "check:format": "prettier --check \"*.js\" \"*.cjs\" \"tests/*.cjs\" \"media/*.js\" \"media/*.cjs\" style.css page.html"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "prettier": "3.6.2"
+  },
+  "engines": { "node": ">=20" },
+  "prettier": {
+    "printWidth": 105,
+    "singleQuote": true,
+    "trailingComma": "es5"
+  }
+}

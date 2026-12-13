@@ -1,39 +1,159 @@
 <!doctype html>
 <html lang="de">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#041324">
-<title>PELAGIA · Ein Ozean lernt</title>
-<style>/*STYLE*/</style>
-<body>
-<canvas id="water"></canvas>
-<header>
-<button id="home" aria-label="Startseite"><svg viewBox="0 0 52 46" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 25C3 1 36-8 47 17Q49 21 49 25C35 19 17 19 3 25Z M11 22Q14 8 26 3Q38 8 41 22 M20 21L26 3L32 21M10 28C16 32 10 34 15 39M20 26C26 32 18 37 24 44M30 26C36 32 28 37 34 42M40 28C46 33 39 34 43 37"/></svg><span>PELAGIA</span></button>
-<nav>
-<button class="round" id="help" aria-label="Spielregeln" title="Spielregeln">?</button>
-<button class="round" id="sound" aria-label="Ton einschalten"></button>
-<button class="round" id="full" aria-label="Vollbild" title="Vollbild"><svg viewBox="0 0 24 24"><path d="M3 9V4H9M15 4H21V9M21 15V20H15M9 20H3V15"/></svg></button>
-</nav>
-</header>
-<main id="intro">
-<div class="eyebrow"><i></i> Bewegungsökologie</div>
-<h1>PELAGIA</h1>
-<p>Eine Qualle lernt deine Bewegung.<br>Ein ganzer Ozean erinnert sich.</p>
-<div class="row"><button id="begin" class="primary">Eintauchen</button><button id="primordial" class="link">Urmeer</button><button id="choose" class="link">Tauchgänge</button></div>
-</main>
-<footer><span class="ruler"></span><span id="depth">0 M</span><button id="studio">＋ &nbsp; Eigenes Riff</button></footer>
-<section id="play" hidden>
-<div id="head"><button id="catalog" title="Tauchgänge" aria-label="Tauchgänge" class="round"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
-<div><small id="number"></small><h2 id="name"></h2></div>
-<div class="spacer"></div><div class="meter"><small>Strichlänge</small><progress id="energy" value="1" max="1"></progress></div><div class="stat"><small>Wach</small><b id="score"></b></div></div>
-<div id="board"><canvas id="field" aria-label="Spielfeld. Zeichne ab der goldenen Qualle." tabindex="0"></canvas>
-<div id="status" role="status"></div>
-</div>
-<div id="bottom"><p id="tip"></p><div id="actions" class="row">
-<button id="hint">Spur zeigen</button><button id="replay">Wiederholen</button><button id="reset">Neu</button><button id="plant" title="Diesen Strich im Urmeer aussetzen">Urmeer</button><button id="next" class="primary">Weiter</button>
-</div></div>
-<div id="editor" hidden><div id="tools" class="row"></div><div class="row"><button id="undo">Zurück</button><button id="save">Riff teilen</button><button id="test" class="primary">Spielen</button></div></div>
-<div id="lab" hidden><div id="labtext"></div><div class="row"><button id="pause">Pause</button><button id="bank">Saat</button><button id="family">Stammbaum</button><button id="fresh">Neustart</button></div></div></section>
-<dialog id="modal"><button class="round" id="close" aria-label="Schließen">×</button><article></article></dialog>
-<script>/*CODE*/</script>
-</body></html>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#041324" />
+  <title>PELAGIA · Ein Ozean lernt</title>
+  <style>
+    /*STYLE*/
+  </style>
+  <body>
+    <canvas id="water" aria-hidden="true"></canvas>
+    <header>
+      <button id="home" aria-label="Startseite" title="Startseite">
+        <svg viewBox="0 0 52 46" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path
+            d="M3 25C3 1 36-8 47 17Q49 21 49 25C35 19 17 19 3 25Z M11 22Q14 8 26 3Q38 8 41 22 M20 21L26 3L32 21M10 28C16 32 10 34 15 39M20 26C26 32 18 37 24 44M30 26C36 32 28 37 34 42M40 28C46 33 39 34 43 37"
+          />
+        </svg>
+      </button>
+      <nav aria-label="Spielmenü">
+        <button
+          class="round"
+          id="collection"
+          aria-label="Erfolge und Quallen"
+          title="Erfolge und Quallen"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M7 3H17V9C17 17 7 17 7 9ZM7 5H3Q3 12 8 11M17 5H21Q21 12 16 11M12 15V20M8 21H16" />
+          </svg>
+        </button>
+        <button class="round" id="help" aria-label="Spielregeln" title="Spielregeln">?</button>
+        <button class="round" id="sound" aria-label="Ton einschalten"></button>
+        <button class="round" id="settings" title="Einstellungen" aria-label="Einstellungen">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 7H7M13 7H21M3 17H12M18 17H21" />
+            <circle cx="10" cy="7" r="3" />
+            <circle cx="15" cy="17" r="3" />
+          </svg>
+        </button>
+        <button class="round" id="full" aria-label="Vollbild" title="Vollbild">
+          <svg viewBox="0 0 24 24"><path d="M3 9V4H9M15 4H21V9M21 15V20H15M9 20H3V15" /></svg>
+        </button>
+      </nav>
+    </header>
+    <main id="intro">
+      <div class="eyebrow"><i></i> Bewegungsökologie</div>
+      <h1>PELAGIA</h1>
+      <p>Eine Qualle lernt deine Bewegung.<br />Ein ganzer Ozean erinnert sich.</p>
+      <div class="row">
+        <button id="begin" class="primary">Eintauchen</button
+        ><button id="primordial" class="link">Urmeer</button
+        ><button id="choose" class="link">Tauchgänge</button>
+      </div>
+    </main>
+    <footer>
+      <button id="progress">
+        <span class="ruler" aria-hidden="true"></span><span id="depth"></span></button
+      ><button id="studio">＋ &nbsp; Eigenes Riff</button>
+    </footer>
+    <section id="play" hidden aria-label="Spielfeld">
+      <div id="head">
+        <button id="catalog" title="Tauchgänge" aria-label="Tauchgänge" class="round">
+          <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg>
+        </button>
+        <div id="diveName">
+          <div class="overline">
+            <small id="number"></small>
+            <button
+              id="watch"
+              hidden
+              title="Bestzeiten und Medaillenziele"
+              aria-label="Bestzeiten und Medaillenziele"
+            >
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M10 2H14M12 2V5M17.5 7L20 4.5M12 9V14L15 15" />
+                <circle cx="12" cy="14" r="8.5" /></svg
+              ><span id="elapsed" role="timer">0,00 s</span>
+            </button>
+          </div>
+          <h2 id="name"></h2>
+        </div>
+        <div class="spacer"></div>
+        <div class="meter">
+          <div><small id="meterCaption">Strichlänge</small><span id="length"></span></div>
+          <progress id="energy" value="1" max="1" aria-labelledby="meterCaption"></progress>
+        </div>
+        <div class="stat"><small>Wach</small><b id="score"></b></div>
+      </div>
+      <div id="board">
+        <canvas
+          id="field"
+          aria-label="Spielfeld. Zeichne ab der markierten Qualle."
+          aria-describedby="tip"
+          tabindex="0"
+        ></canvas>
+        <div id="status" role="status"></div>
+      </div>
+      <div id="bottom" class="deck">
+        <div id="brief">
+          <p id="tip"></p>
+          <div id="transport" class="row" hidden>
+            <button id="hold" class="round" title="Pause" aria-label="Pause"></button>
+            <div id="timeline">
+              <div id="contacts" aria-hidden="true"></div>
+              <input
+                id="seek"
+                type="range"
+                min="0"
+                max="1000"
+                step="1"
+                value="0"
+                aria-label="Zeitpunkt der Bewegung"
+              />
+            </div>
+            <output id="timeLabel" for="seek"></output>
+            <button id="rate" title="Abspieltempo" aria-label="Abspieltempo">1×</button>
+          </div>
+        </div>
+        <div id="actions" class="row">
+          <button hidden id="backPoint">Zurück</button
+          ><button class="primary" hidden id="swim">Los</button><button hidden id="skip">Ergebnis</button
+          ><button hidden id="reefBook">Riffwissen</button><button hidden id="bestRun">Bestzeiten</button
+          ><button id="hint">Spur zeigen</button><button hidden id="replay">Zeitlupe</button
+          ><button hidden id="reset">Neu</button
+          ><button hidden id="outcome" class="primary">Ergebnis</button
+          ><button hidden id="editAgain">Bearbeiten</button>
+        </div>
+      </div>
+      <div id="editor" class="deck" hidden>
+        <div id="tools" class="row"></div>
+        <div class="row">
+          <button id="undo" aria-label="Rückgängig" title="Rückgängig">
+            <svg viewBox="0 0 24 24" class="icon">
+              <path d="M8 3L2 9L8 15M2 9H14C23 9 23 21 14 21H8" />
+            </svg></button
+          ><button id="redo" aria-label="Wiederherstellen" title="Wiederherstellen">
+            <svg viewBox="0 0 24 24" class="icon">
+              <path d="M16 3L22 9L16 15M22 9H10C1 9 1 21 10 21H16" />
+            </svg></button
+          ><button id="save">Riff teilen</button><button id="test" class="primary">Spielen</button>
+        </div>
+      </div>
+      <div id="lab" class="deck" hidden>
+        <div id="labtext"></div>
+        <div class="row">
+          <button id="pause">Pause</button><button id="bank">Saat</button
+          ><button id="family">Stammbaum</button><button id="fresh">Neustart</button>
+        </div>
+      </div>
+    </section>
+    <dialog id="modal" aria-labelledby="dialogtitle">
+      <button class="round" id="close" aria-label="Schließen">×</button>
+      <article></article>
+    </dialog>
+    <script>
+      /*CODE*/
+    </script>
+  </body>
+</html>

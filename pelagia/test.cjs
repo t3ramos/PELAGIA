@@ -1,12 +1,26 @@
-const {chromium}=require('playwright');
-(async()=>{
-let b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
-let p=await b.newPage({viewport:{width:1440,height:900}});
-p.on('pageerror',e=>console.log(e));
-await p.setContent(require('fs').readFileSync('../PELAGIA.html','utf8'));
-let snap=async n=>{await p.waitForTimeout(300);await p.screenshot({path:'/tmp/'+n+'.jpg',quality:90})};
-await snap('main');await p.click('#begin');await snap('first');
-await p.evaluate(()=>enter(11));await snap('last');
-await p.click('#home');await p.setViewportSize({width:390,height:844});await snap('phone');await p.click('#begin');await snap('phoneplay');
-await b.close()
-})()
+// Run from any directory. The default suite uses only Node's standard library.
+const { spawnSync } = require('node:child_process');
+const args = process.argv.slice(2);
+if (args.some((arg) => arg !== '--browser')) {
+  console.error('Usage: node test.cjs [--browser]');
+  process.exit(2);
+}
+const suite = ['check', 'tests/mechanics', 'tests/tolerance', 'tests/evolve-test', 'tests/content'];
+if (args.includes('--browser')) {
+  suite.push(
+    'tests/offline',
+    'tests/features',
+    'tests/layout',
+    'tests/gallery',
+    'tests/campaign-layout',
+    'tests/browser',
+    'tests/touch'
+  );
+}
+for (const task of suite) {
+  console.log('\n▶ ' + task);
+  const run = spawnSync(process.execPath, [task + '.cjs'], { cwd: __dirname, stdio: 'inherit' });
+  if (run.error) throw run.error;
+  if (run.status !== 0) process.exit(run.status || 1);
+}
+console.log('\n' + suite.length + ' checks passed.');

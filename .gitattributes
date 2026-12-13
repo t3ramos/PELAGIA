@@ -1,4 +1,7 @@
+* text=auto eol=lf
 *.pdf binary
 *.mp4 binary
 *.jpg binary
 *.zip binary
+*.webp binary
+PELAGIA.html linguist-generated=true

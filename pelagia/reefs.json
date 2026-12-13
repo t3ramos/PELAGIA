@@ -1,0 +1,119 @@
+[
+  {
+    "name": "Great Barrier Reef",
+    "place": "Queensland · Australien",
+    "fact": "Über 900 Inseln",
+    "story": [
+      "Aus dem All wirkt es wie ein einziger heller Saum vor Australien. Im Wasser öffnet sich ein Labyrinth aus Tausenden einzelner Riffe. Zwischen ihnen liegen Sandbänke, Kanäle und mehr als 900 Inseln.",
+      "An einer Tischkoralle ziehen winzige Fische vorbei. Ein Stück weiter grast ein Dugong im Seegras. Beide gehören zum selben geschützten Gebiet. Die UNESCO zählt hier rund 1.500 Fischarten."
+    ],
+    "question": "Woraus besteht das Great Barrier Reef?",
+    "answers": ["Aus einer einzigen Korallenkolonie", "Aus Tausenden einzelner Riffe", "Aus neun Vulkaninseln"],
+    "correct": 1,
+    "sources": [["UNESCO · Great Barrier Reef", "https://whc.unesco.org/en/list/154/"]]
+  },
+  {
+    "name": "Kelpwald von Monterey",
+    "place": "Kalifornien · USA",
+    "fact": "Ein Wald aus Braunalgen",
+    "story": [
+      "Sieh dir die kleinen Bläschen am Riesentang an. Gas in ihrem Inneren zieht die langen Bänder zum Licht. Unten hält sich die Braunalge mit einem Geflecht am Felsen fest.",
+      "Ein Seeotter knackt einen Seeigel. Damit hilft er dem ganzen Wald. Seeigel fressen Tang und können bei zu großer Zahl aus einem dichten Wald eine kahle Felsfläche machen."
+    ],
+    "question": "Was hält die Bänder des Riesentangs oben?",
+    "answers": ["Gasgefüllte Bläschen", "Salzkristalle", "Die Strömung allein"],
+    "correct": 0,
+    "sources": [["Monterey Bay Aquarium · Kelp Forest", "https://www.montereybayaquarium.org/animals-the-ocean/ecosystems/kelp-forest"], ["NOAA · Kelp", "https://oceanservice.noaa.gov/facts/kelp.html"]]
+  },
+  {
+    "name": "Great Blue Hole",
+    "place": "Lighthouse Reef · Belize",
+    "fact": "Rund 300 Meter breit",
+    "story": [
+      "Mitten im hellen Wasser des Atolls liegt ein fast kreisrundes, dunkelblaues Loch. An seinen Wänden hängen Tropfsteine. Wie können die unter Wasser wachsen?",
+      "Als das Meer während der Eiszeiten tiefer stand, tropfte Wasser von einer Höhlendecke und lagerte Kalk ab. Später stieg der Meeresspiegel und flutete die Höhle. Die Steine blieben als Zeugen der trockenen Zeit zurück."
+    ],
+    "question": "Was verraten die Tropfsteine über die Höhle?",
+    "answers": ["Hier lag einmal ein Gletscher", "Die Höhle ist vulkanisch", "Sie lag zeitweise über Wasser"],
+    "correct": 2,
+    "sources": [["UNESCO · Belize Barrier Reef", "https://whc.unesco.org/en/list/764/"], ["Wikipedia · Great Blue Hole", "https://en.wikipedia.org/wiki/Great_Blue_Hole"]]
+  },
+  {
+    "name": "Schwarzkorallen",
+    "place": "Hawaiʻi · Pazifik",
+    "fact": "Zwielicht ab etwa 30 Metern",
+    "story": [
+      "Die Strömung fächert winzige Nahrungsteilchen durchs Wasser. Zwischen den Zweigen einer Koralle greifen kleine Tiere mit ihren Tentakeln danach. Diese Polypen können gelb, rot oder weiß leuchten.",
+      "Warum heißt sie dann Schwarzkoralle? Unter den bunten Tieren liegt ein dunkles Skelett aus Eiweiß und Chitin. An Hawaiʻis Hängen findet man solche Korallen auch im schwachen Licht der tieferen Riffe."
+    ],
+    "question": "Welcher Teil gibt der Schwarzkoralle ihren Namen?",
+    "answers": ["Ihr Skelett", "Ihre Nahrung", "Ihr Schatten"],
+    "correct": 0,
+    "sources": [["NOAA · Mesophotic Coral Ecosystems", "https://oceanservice.noaa.gov/facts/mesophotic.html"], ["Wikipedia · Black Coral", "https://en.wikipedia.org/wiki/Black_coral"]]
+  },
+  {
+    "name": "Røstrevet",
+    "place": "Lofoten · Norwegen",
+    "fact": "Etwa 43 Kilometer lang",
+    "story": [
+      "Erst 2002 wurde westlich der Lofoten ein riesiges Kaltwasserriff entdeckt. Seine hellen Korallenäste wachsen in der Dunkelheit. Was ernährt die Tiere so weit weg vom Sonnenlicht?",
+      "Die Tiefenströmung liefert Plankton bis vor die Tentakel der Polypen. Zwischen den Ästen finden junge Fische Deckung. Auch Seesterne und Krebse bewohnen das verzweigte Riff."
+    ],
+    "question": "Was bringt Nahrung zu den Korallen von Røst?",
+    "answers": ["Das Schmelzen von Eisbergen", "Die Tiefenströmung", "Vulkanische Asche"],
+    "correct": 1,
+    "sources": [["Wikipedia · Røst Reef", "https://en.wikipedia.org/wiki/R%C3%B8st_Reef"]]
+  },
+  {
+    "name": "Davidson Seamount",
+    "place": "Vor Kalifornien · Pazifik",
+    "fact": "2.280 Meter über dem Meeresboden",
+    "story": [
+      "Ein Berg von mehr als zwei Kilometern Höhe versteckt sich vor Kalifornien. Selbst wer über seinen Gipfel schwimmt, hat noch rund 1.250 Meter Wasser über sich. Seine Hänge bestehen aus erstarrter Lava.",
+      "Auf dem harten Gestein wachsen Korallengärten und große Schwämme. Einige ihrer Bewohner sind über hundert Jahre alt. Zwischen ihnen leben Fische, Krebse und fein verzweigte Schlangensterne."
+    ],
+    "question": "Wie viel Wasser liegt noch über dem Gipfel?",
+    "answers": ["Etwa 12 Meter", "Etwa 125 Meter", "Etwa 1.250 Meter"],
+    "correct": 2,
+    "sources": [["Wikipedia · Davidson Seamount", "https://en.wikipedia.org/wiki/Davidson_Seamount"]]
+  },
+  {
+    "name": "Galápagos-Rift",
+    "place": "Östlicher Pazifik",
+    "fact": "Heiße Quellen in der Tiefsee",
+    "story": [
+      "1977 fanden Forschende hier heiße Quellen und dichtes Leben in völliger Dunkelheit. In Spalten der Erdkruste sickert Meerwasser in die Tiefe. Heißes Gestein erwärmt es, bis es wieder emporsteigt.",
+      "Trifft das heiße Wasser auf kaltes Meerwasser, bilden sich feine Mineralteilchen. Sie sehen aus wie Rauch. Mikroben gewinnen Energie aus chemischen Reaktionen und bilden die Grundlage einer ganzen Lebensgemeinschaft."
+    ],
+    "question": "Was bildet den scheinbaren Rauch der Quellen?",
+    "answers": ["Feine Mineralteilchen", "Wasserdampf an der Luft", "Aufgewirbelte Algen"],
+    "correct": 0,
+    "sources": [["NOAA · Hydrothermal Vents", "https://oceanservice.noaa.gov/facts/vents.html"]]
+  },
+  {
+    "name": "McMurdo-Sund",
+    "place": "Rossmeer · Antarktis",
+    "fact": "Leben unter dem Meereis",
+    "story": [
+      "Über dir knarrt das Meereis. Unter seiner weißen Decke breitet sich ein Garten aus Schwämmen, Seeanemonen und Seesternen aus. Zwischen den Tieren staksen langbeinige Asselspinnen über den Boden.",
+      "Trotz ihres Namens gehören Asselspinnen zu einer eigenen Gruppe der Gliederfüßer. Große Arten leben hier im eisigen Meer und ernähren sich unter anderem von Seeanemonen."
+    ],
+    "question": "Welche langbeinigen Tiere leben unter dem Eis?",
+    "answers": ["Wasserläufer", "Asselspinnen", "Libellenlarven"],
+    "correct": 1,
+    "sources": [["Wikipedia · McMurdo Sound", "https://en.wikipedia.org/wiki/McMurdo_Sound"]]
+  },
+  {
+    "name": "Marianengraben",
+    "place": "Challengertief · Westpazifik",
+    "fact": "Rund 10.935 Meter Tiefe",
+    "story": [
+      "1875 ließ die Besatzung der Challenger ein Gewicht an einer langen Leine in den Pazifik sinken. Erst nach mehr als acht Kilometern berührte es den Grund. Spätere Messungen fanden noch tiefere Stellen.",
+      "Am Südende des Grabens liegt das Challengertief, der tiefste bekannte Ort der Ozeane. Über ihm stehen fast elf Kilometer Wasser. Selbst in mehr als zehn Kilometern Tiefe wurden im Graben einzellige Lebewesen entdeckt."
+    ],
+    "question": "Womit lotete die Challenger 1875 den Graben aus?",
+    "answers": ["Mit einem Echolot", "Mit einem Tauchroboter", "Mit einer beschwerten Leine"],
+    "correct": 2,
+    "sources": [["NOAA · Ocean Depth", "https://oceanservice.noaa.gov/facts/oceandepth.html"], ["Wikipedia · Mariana Trench", "https://en.wikipedia.org/wiki/Mariana_Trench"]]
+  }
+]

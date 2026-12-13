@@ -1,0 +1,6 @@
+# Optional production and release checks, tested with Python 3.11+.
+numpy>=1.26,<3
+scipy>=1.12,<2
+pillow>=10,<14
+reportlab>=4.2,<5
+PyMuPDF>=1.25,<2
