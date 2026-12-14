@@ -2,7 +2,7 @@
 
 [Zur Projektseite](../README.md) · [Feldbuch](../Bewegungsoekologie.pdf) · [Aufgaben](../AUFGABEN.md) · [Hinweise für Agents](../AGENTS.md)
 
-Zum Spielen genügt [PELAGIA.html](../PELAGIA.html). Lade die Datei herunter und öffne sie im Browser. Die folgenden Werkzeuge brauchst du nur für die Arbeit am Projekt.
+Du kannst [direkt im Browser spielen](https://t3ramos.github.io/PELAGIA/) oder [PELAGIA.html](../PELAGIA.html) herunterladen und offline öffnen. Die folgenden Werkzeuge brauchst du nur für die Arbeit am Projekt.
 
 ## Was die Quallen erben
 
@@ -86,6 +86,22 @@ node test.cjs
 
 Der kurze Check löst alle Tauchgänge. Die Standardsuite prüft zusätzlich Kontakte, Vererbung, Abweichungen vom Lösungspfad, Urmeer-Verläufe und eingebettete Inhalte.
 
+### GitHub Pages
+
+Die Webfassung startet direkt im Spiel. Sie enthält dieselbe Spiellogik und dieselben eingebetteten Grafiken wie die herunterladbare Datei. Für geteilte Links kommen eine Kurzbeschreibung und das Titelbild hinzu. Spielstände der lokalen Datei und der Website sind getrennt. Zum Wechsel kannst du eine Sicherung über **Einstellungen → Spielstand** übertragen.
+
+```sh
+python3 build.py --check
+python3 pages.py
+python3 pages.py --check
+```
+
+In `.render/pages/` liegen ausschließlich `index.html`, `Titelbild.jpg` und `.nojekyll`. Die leere Datei `.nojekyll` sorgt dafür, dass GitHub die Dateien direkt ausliefert. Die Befehle arbeiten lokal. Für eine Veröffentlichung verwende den separaten Branch `gh-pages` von `t3ramos/PELAGIA`.
+
+Du kannst das Ausgabeverzeichnis an beide Aufrufe von `pages.py` anhängen, etwa den Pfad zu einem eigenen Git-Worktree für `gh-pages`. Prüfe vor dem Commit die drei Dateien und den aktiven Branch. Als Quelle in **Settings → Pages** dient **Deploy from a branch → gh-pages → / (root)**. Kontrolliere nach dem Veröffentlichen in einem frischen Browserprofil ohne GitHub-Anmeldung, ob der erste Tauchgang und die Rückkehr zum Spielstand funktionieren.
+
+### Browserprüfungen
+
 Für die Browserprüfungen brauchst du Playwright und Chromium. Die Versionen der Entwicklungswerkzeuge stehen in `package-lock.json`. Bei vorhandenem Chromium unter `/usr/bin/chromium` oder einem expliziten Pfad in `CHROMIUM` entfällt der Browserdownload.
 
 ```sh
@@ -118,7 +134,7 @@ Der erste Durchgang liefert die HTML-Datei im Speicher unter einer lokalen Adres
 | Urmeer und Stammbaum | [evolution.js](evolution.js), [lab.js](lab.js), [ancestry.js](ancestry.js) |
 | Quallen, Effekte und Ton | [art.js](art.js), [render.js](render.js), [effects.js](effects.js), [audio.js](audio.js) |
 | Oberfläche | [page.html](page.html), [style.css](style.css), [help.js](help.js), [settings.js](settings.js) |
-| Produktion und Prüfung | [build.py](build.py), [media](media/), [tests](tests/), [release.py](release.py) |
+| Produktion und Prüfung | [build.py](build.py), [pages.py](pages.py), [media](media/), [tests](tests/), [release.py](release.py) |
 
 ## Trailer, Feldbuch und Paket
 

@@ -1,18 +1,20 @@
 # PELAGIA
 
-[![Eine goldene Qualle zieht leuchtende Fäden durchs Wasser. Zum Trailer von PELAGIA](Titelbild.jpg)](PELAGIA.mp4)
+[![Eine goldene Qualle zieht leuchtende Fäden durchs Wasser. PELAGIA im Browser spielen](Titelbild.jpg)](https://t3ramos.github.io/PELAGIA/)
 
-**[Spiel herunterladen](PELAGIA.html)** · **[Trailer · 52 s](PELAGIA.mp4)** · **[Feldbuch · 12 Seiten](Bewegungsoekologie.pdf)** · **[Komplettpaket](PELAGIA-Paket.zip)**
+**[Jetzt spielen](https://t3ramos.github.io/PELAGIA/)** · [Offline spielen](PELAGIA.html) · [Trailer · 52 s](PELAGIA.mp4) · [Feldbuch · 12 Seiten](Bewegungsoekologie.pdf) · [Komplettpaket](PELAGIA-Paket.zip)
 
 Zeichne eine Bewegung. Die erste Qualle gibt sie bei der Berührung vollständig weiter. Die nächste beginnt am eigenen Ort. Was passiert mit deiner Ecke, wenn eine Qualle sie dreht, eine zweite sie spiegelt und eine dritte sie vom Ende her liest?
 
 ## Dein erster Tauchgang
 
-1. Öffne [PELAGIA.html](PELAGIA.html) in GitHub und lade die Datei über das Downloadsymbol herunter. Öffne die gespeicherte HTML-Datei in einem aktuellen Browser. Sie enthält das ganze Spiel.
+1. Öffne [PELAGIA](https://t3ramos.github.io/PELAGIA/) im Browser. Du brauchst kein Konto.
 2. Wähle **Eintauchen** und lies das kurze Riffporträt. Ziehe von der Qualle im hellen Ring zur ersten blauen Qualle und lass los.
 3. Beobachte, wie der Schwarm aufwacht. Im Ergebnisfenster kannst du gleich **Weiter** wählen, die Zeit verbessern oder die Bewegung in Zeitlupe untersuchen.
 
-Du spielst offline mit Maus, Touch, Stift oder Tastatur. Falls du lieber einzelne Ecken setzt, aktiviere **Punkt für Punkt** in den Einstellungen.
+Du spielst mit Maus, Touch, Stift oder Tastatur. Falls du lieber einzelne Ecken setzt, aktiviere **Punkt für Punkt** in den Einstellungen.
+
+Für unterwegs kannst du [PELAGIA.html](PELAGIA.html) über das Downloadsymbol auf GitHub herunterladen und direkt im Browser öffnen. Die Datei enthält das ganze Spiel und funktioniert offline.
 
 | Riffwissen | Die Spirale | Ergebnis | Deine Qualle |
 | --- | --- | --- | --- |
@@ -35,7 +37,7 @@ Jeder der neun Lebensräume hat ein eigenes Panorama, eine kurze Geschichte, Que
 
 ## Spielstand mitnehmen
 
-Alle Zeiten und Gesten bleiben lokal. Über **Einstellungen → Spielstand → Datei sichern** kannst du sie vor einem Browserwechsel oder dem Verschieben der HTML-Datei mitnehmen. **Datei öffnen** führt gespeicherte Ergebnisse zusammen. Die ausgehenden Quellenlinks benötigen nur dann Internet, wenn du sie öffnest.
+Alle Zeiten und Gesten bleiben lokal. Die Website und die heruntergeladene Datei haben getrennte Spielstände. Unter **Einstellungen → Spielstand → Datei sichern** kannst du deinen Stand exportieren und ihn mit **Datei öffnen** in die andere Fassung übernehmen. Das funktioniert auch beim Wechsel des Browsers oder Geräts.
 
 ## Im Repository
 

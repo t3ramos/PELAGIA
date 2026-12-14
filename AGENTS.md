@@ -9,7 +9,8 @@ Dieses Repository enthält das vollständige, offline spielbare Spiel, seine Que
 - Erhalte die ersten zwölf Tauchgänge, die lokalen Spielstände sowie das Riffcode-Format `PEL1-`. Eingaben aus dem Speicher und aus Dateien müssen vor ihrer Verwendung geprüft werden.
 - Die Simulation verwendet immer dasselbe Koordinatensystem. Im Hochformat drehen sich Ansicht, Eingabe, Hilfen und Vorschau gemeinsam. Trenne die logische Bewegung vom Aussehen einer freigeschalteten Qualle.
 - Alle Ressourcen für das Spiel gehören ins Offline-Paket. Links zu Quellen dürfen nur auf bewussten Klick geöffnet werden. Übermittle keine gespeicherten Gesten oder Zeiten an externe Dienste.
-- Das Zielrepository ist privat. Prüfe vor einem angeforderten Upload Ziel und Sichtbarkeit. Veröffentliche keine Vorschau auf einem anderen Dienst.
+- Prüfe vor einem angeforderten Upload Ziel und Sichtbarkeit von `t3ramos/PELAGIA`. Ändere die Sichtbarkeit nur auf ausdrücklichen Wunsch. Veröffentliche keine Vorschau auf einem anderen Dienst.
+- Die Quellen und das Offline-Paket liegen auf `main`. Der Branch `gh-pages` enthält nur die drei Ausgabedateien aus [pages.py](pelagia/pages.py). Prüfe die Webfassung mit `python3 pages.py --check` und kontrolliere nach einem angeforderten Deployment den Aufruf ohne GitHub-Anmeldung.
 
 ## Prüfen
 

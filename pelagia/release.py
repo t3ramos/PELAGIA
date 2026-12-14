@@ -30,7 +30,7 @@ FILES = (
     *(f'pelagia/{name}' for name in (
         'README.md', 'package.json', 'package-lock.json', 'requirements-media.txt',
         'page.html', 'style.css', 'reefs.json', *IMAGES,
-        'build.py', 'release.py', 'verify-media.py', 'ocean.py',
+        'build.py', 'pages.py', 'release.py', 'verify-media.py', 'ocean.py',
         'booklet.py', 'score.py', 'encode.py', 'film.cjs', 'check.cjs', 'test.cjs',
         'media/book-assets.cjs', 'media/camera.js', 'media/screens.cjs',
     )),

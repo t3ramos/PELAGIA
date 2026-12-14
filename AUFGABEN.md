@@ -1,8 +1,12 @@
 # PELAGIA · Arbeitsstand
 
-## Stand vom 13. Dezember 2026
+## Stand vom 14. Dezember 2026
 
-Die drei Akte mit 36 Tauchgängen sind fertig. [Spiel](PELAGIA.html), [Trailer](PELAGIA.mp4), [Feldbuch](Bewegungsoekologie.pdf) und [Paket](PELAGIA-Paket.zip) liegen im privaten Repository. Die [Testanleitung](pelagia/README.md#build-und-tests) beschreibt, wie sich die Prüfungen wiederholen lassen.
+Die drei Akte mit 36 Tauchgängen sind fertig. [Spiel](PELAGIA.html), [Trailer](PELAGIA.mp4), [Feldbuch](Bewegungsoekologie.pdf) und [Paket](PELAGIA-Paket.zip) liegen auf `main`. Die [Testanleitung](pelagia/README.md#build-und-tests) beschreibt, wie sich die Prüfungen wiederholen lassen.
+
+## Öffentliche Fassung
+
+[PELAGIA spielen](https://t3ramos.github.io/PELAGIA/) · [GitHub-Repository](https://github.com/t3ramos/PELAGIA) · [Anleitung für GitHub Pages](pelagia/README.md#github-pages)
 
 ## Geplant für den nächsten Praxistest
 
@@ -58,4 +62,14 @@ Die beiden Praxistests sind Vorschläge für die nächste Runde. Die automatisie
 - [x] Paket entpackt, Quellen geprüft und Spiel sowie ZIP bytegenau aus der entpackten Kopie reproduziert.
 - [x] Alle 1.560 Einzelbilder des fertigen Trailers dekodiert und Tonspur sowie Bildformat geprüft.
 - [x] Die einzelne HTML-Datei in Firefox und WebKit direkt vom Dateisystem geöffnet. Alle 36 Ergebnisfenster und gespeicherten Zeiten bei gesperrten Webanfragen geprüft. Den Test mit `--file` wiederholbar gemacht.
-- [x] Spiel, Medien und Paket auf `main` im privaten Repository `t3ramos/PELAGIA` hochgeladen und alle 73 Dateien anhand ihrer Git-Prüfsummen verglichen.
+- [x] Spiel, Medien und Paket auf `main` im damals privaten Repository `t3ramos/PELAGIA` hochgeladen und alle 73 Dateien anhand ihrer Git-Prüfsummen verglichen.
+
+### Öffentliche Spielseite
+
+- [x] Vor der Veröffentlichung die vier bisherigen Commits samt ZIP-Inhalten auf Zugangsdaten und persönliche Spielstände geprüft. Keine Treffer gefunden.
+- [x] Den separaten Branch `gh-pages` mit dem Spiel als `index.html`, Titelbild und `.nojekyll` auf GitHub bereitgestellt.
+- [x] Unter dem lokal nachgebildeten Projektpfad `/PELAGIA/` mit Firefox und WebKit alle 36 Ergebnisfenster, Spielstände und die emulierte Touch-Bedienung in WebKit geprüft.
+- [x] Die Umstellung von [t3ramos/PELAGIA](https://github.com/t3ramos/PELAGIA) auf öffentlich am 14. Dezember in GitHub bestätigt.
+- [x] Den [erfolgreichen Pages-Build](https://github.com/t3ramos/PELAGIA/actions/runs/49286353269) und die öffentliche HTML-Datei des Branches `gh-pages` anhand der SHA-256-Prüfsumme verifiziert.
+- [x] Das Titelbild der Projektseite und die Schaltfläche „Jetzt spielen“ mit der öffentlichen Fassung verlinkt.
+- [x] Die öffentliche Seite ohne Anmeldung in frischen Chromium-Profilen mit Maus und emulierter Touch-Eingabe getestet. Nach dem ersten Tauchgang funktionierten der Wechsel zu „Zwei Arme“, das erneute Laden der Bestzeit und die Wiederholung ohne doppelten Eintrag.
